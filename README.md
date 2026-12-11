@@ -89,3 +89,11 @@ To stop the application press CTRL+C in the same terminal window where the
 
    **Note** Django may need to be stopped before restoring the database. In any
    case, it is recommended to restart the services after restoring the database.
+
+### Index search
+
+Once the services are running, for search to work you need to run:
+
+```bash
+docker exec -it [django-service] python manage.py update_index
+```
