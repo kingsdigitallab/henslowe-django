@@ -16,6 +16,8 @@ class SearchView(TemplateView):
 
             pages = Page.objects.all()
             results_qs = pages.search(q)
+            if not results_qs:
+                results_qs = pages.autocomplete(q)
 
             paginator = Paginator(results_qs, settings.ITEMS_PER_PAGE)
 

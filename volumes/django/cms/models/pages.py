@@ -130,11 +130,11 @@ class Image(Page, WithStreamField, WithTranscription):
     )
 
     search_fields = Page.search_fields + [
-        index.SearchField('subtitle'),
-        index.SearchField('reference'),
-        index.SearchField('filename'),
-        index.SearchField('body'),
-        index.SearchField('transcription'),
+        index.SearchField("subtitle", partial_match=True),
+        index.SearchField("reference", partial_match=True),
+        index.SearchField("filename"),
+        index.SearchField("body"),
+        index.SearchField("transcription"),
     ]
 
     subpage_types = [
