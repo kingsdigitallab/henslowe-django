@@ -110,6 +110,8 @@ INSTALLED_APPS += [  # your project apps here
     "taggit",
     "modelcluster",
     "wagtail.search",
+    "django.contrib.postgres",  # add
+    "wagtail.contrib.postgres_search",  # add
     "cms",
 ]
 
@@ -326,6 +328,8 @@ ITEMS_PER_PAGE = 10
 
 WAGTAILSEARCH_BACKENDS = {
     "default": {
-        "BACKEND": "wagtail.search.backends.db",
+        # "BACKEND": "wagtail.search.backends.db",
+        "BACKEND": "wagtail.contrib.postgres_search.backend",
+        "SEARCH_CONFIG": "english",
     }
 }
